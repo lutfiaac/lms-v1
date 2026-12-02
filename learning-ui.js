@@ -158,7 +158,7 @@ function initLearningPage(){
   if(watchedUntil<video.duration-0.15)return;
   learningAction(()=>learning.complete('video'));
  });
- const metric=document.querySelector('.metric-certificates');if(metric){metric.querySelector('b').textContent=String(certificates.length+(learning.getState().certificateAvailable?1:0));metric.setAttribute('aria-label','Lihat sertifikat saya');}
+ updateCertificateMetric();
  document.title=document.body.dataset.page==='detail'&&id?`${activityTitle(id)} | LMSKU`:document.title;
 }
 

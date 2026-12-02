@@ -34,6 +34,10 @@ async function submitQuiz(){await evaluate(`document.querySelectorAll('#learning
    assert.equal(await evaluate('location.hash'),'#/Dashboard');assert.equal((await state()).completed.length,count);
    assert.equal((await state()).certificateAvailable,task===3);
    assert.equal(await evaluate(`availableCertificates().some(c=>c.id==='pasar-modal-basic')`),task===3);
+   const expectedCertificates=task===3?2:1;
+   assert.equal(await evaluate(`Number(document.querySelector('.metric-certificates b').textContent)`),expectedCertificates);
+   assert.equal(await evaluate(`document.querySelector('.metric-certificates').getAttribute('aria-label')`),`Lihat ${expectedCertificates} sertifikat saya`);
+   assert.equal(await evaluate(`certificateSummary()`),`${expectedCertificates} sertifikat tersedia`);
    if(task===2){assert.equal(await evaluate(`document.querySelector('[data-module="Pasar Modal"] .module-action').getAttribute('href')`),'#/Activity/detail?materi=3');assert.equal(await evaluate(`moduleProgress(3).percent`),42);}
   });
   await check('T3 certificate view and real PDF download',async()=>{

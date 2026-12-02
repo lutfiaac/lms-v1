@@ -89,7 +89,7 @@ window.createSupplementaryCourse=function(options){
  };
  const originalCertificates=availableCertificates;
  availableCertificates=function(){const list=originalCertificates();if(options.certificateId&&store.get('intermediate').completed.length===total('intermediate')&&store.unlocked('intermediate'))list.push({id:options.certificateId,module:courseName,level:'Intermediate'});return list;};
- function updateCounts(){const count=availableCertificates().length,badge=document.querySelector('.bell b');badge.textContent=count;badge.hidden=count===0;document.querySelector('.bell').setAttribute('aria-label','Notifikasi, '+count+' pemberitahuan');const metric=document.querySelector('.metric-certificates b');if(metric)metric.textContent=count;}
+ function updateCounts(){const count=availableCertificates().length,badge=document.querySelector('.bell b');badge.textContent=count;badge.hidden=count===0;document.querySelector('.bell').setAttribute('aria-label','Notifikasi, '+count+' pemberitahuan');updateCertificateMetric();}
  function init(l,id){
   document.querySelector('#syariah-retake')?.addEventListener('click',()=>{retakeHash=location.hash;render();document.querySelector('#syariah-quiz input')?.focus({preventScroll:true});});
   document.querySelector('#syariah-quiz')?.addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget),answers=content[l][id].map((_,i)=>form.has('q'+i)?Number(form.get('q'+i)):null);if(learningAction(()=>store.complete(l,id,answers))){retakeHash=null;render();}});
