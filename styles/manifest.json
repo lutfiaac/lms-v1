@@ -1,0 +1,10 @@
+[
+  "design-tokens.css",
+  "styles/base-legacy.css",
+  "styles/dashboard.css",
+  "styles/layout.css",
+  "styles/learning.css",
+  "styles/certificates.css",
+  "styles/overrides.css",
+  "components.css"
+]

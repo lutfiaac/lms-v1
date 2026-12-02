@@ -1,0 +1,444 @@
+/* Single-row navigation and account menu, consistent across routes. */
+body[data-page] header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 var(--space-7);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+body[data-page] header .brand {
+  flex: none;
+}
+
+body[data-page] header .brand img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+body[data-page] header .primary-navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+  height: 100%;
+}
+
+body[data-page] header .primary-navigation a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  color: var(--color-surface);
+}
+
+body[data-page] header .primary-navigation a::after {
+  content: '';
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  border-radius: 2px;
+}
+
+body[data-page] header .primary-navigation a[aria-current=page]::after {
+  background: var(--color-surface);
+}
+
+body[data-page] header .primary-navigation a:hover {
+  color: #dceeff;
+}
+
+body[data-page] header :is(a,button):focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 4px;
+}
+
+body[data-page] header .header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+body[data-page] header .bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 40px;
+  padding: 6px;
+}
+
+body[data-page] header .bell>.ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+body[data-page] header .bell b {
+  top: 0;
+  left: auto;
+  right: 0;
+  font-size: 10px;
+  line-height: 16px;
+  min-width: 16px;
+  padding: 0 var(--space-1);
+}
+
+body[data-page] header .bell .dropdown-caret {
+  display: none;
+}
+
+body[data-page] header .user {
+  width: auto;
+  height: 44px;
+  padding: 0 2px;
+  gap: 10px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-surface);
+}
+
+body[data-page] header .user>.ui-icon {
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--color-avatar-background);
+  color: var(--color-avatar-foreground);
+}
+
+body[data-page] header .user i {
+  width: 8px;
+  height: 8px;
+  left: 29px;
+  right: auto;
+  bottom: 4px;
+  border: 1px solid var(--blue);
+}
+
+body[data-page] header .header-user-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+body[data-page] header .user .dropdown-caret {
+  position: static;
+  display: block;
+  border: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-right: 1.5px solid white;
+  border-bottom: 1.5px solid white;
+  margin: 0 var(--space-1) var(--space-1) 2px;
+}
+
+body[data-page] header #header-pop,body[data-page] header #header-pop[data-kind] {
+  top: calc(100% + 8px);
+  right: 28px;
+  max-width: calc(100vw - 24px);
+  z-index: 21;
+}
+
+body[data-page] header #header-pop[data-kind=profile] {
+  width: 304px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #d2dce6;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px #17385226;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+body[data-page] header .account-summary {
+  height: auto;
+  min-height: 96px;
+  display: flex;
+  gap: var(--space-3);
+  padding: 18px;
+  background: var(--blue);
+}
+
+body[data-page] header .account-summary>div {
+  min-width: 0;
+}
+
+body[data-page] header .account-avatar {
+  width: 42px;
+  height: 42px;
+}
+
+body[data-page] header .account-symbol {
+  width: 26px;
+  height: 26px;
+}
+
+body[data-page] header .account-summary strong {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+body[data-page] header .account-summary p {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-page] header .account-navigation {
+  height: auto;
+  padding: var(--space-2);
+  background: var(--color-surface);
+}
+
+body[data-page] header .account-navigation button {
+  height: 46px;
+  font-size: var(--font-size-md);
+  padding: 0 var(--space-3);
+  gap: 10px;
+  border-radius: var(--radius-sm);
+}
+
+body[data-page] header .account-navigation button:hover {
+  background: #eef5fc;
+}
+
+body[data-page] header .account-navigation .account-avatar {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  color: #66778a;
+  border-radius: 0;
+}
+
+body[data-page] header .account-navigation .account-symbol {
+  width: 18px;
+  height: 18px;
+}
+
+body[data-page] header .account-last-login {
+  display: flex;
+  gap: 10px;
+  padding: var(--space-3) var(--space-5) 18px;
+  color: #6a7888;
+  font-size: var(--font-size-xs);
+}
+
+body[data-page] header .account-last-login svg,body[data-page] header .account-logout svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  flex: none;
+}
+
+body[data-page] header .account-last-login time {
+  display: block;
+  font-size: var(--font-size-2xs);
+  margin-top: var(--space-1);
+  color: #4c5e71;
+}
+
+body[data-page] header .account-footer {
+  height: auto;
+  padding: var(--space-2);
+  border-top: 1px solid #e1e7ee;
+}
+
+body[data-page] header .account-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  width: 100%;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #b13b42;
+  font-size: var(--font-size-md);
+  text-align: left;
+}
+
+body[data-page] header .account-logout:hover {
+  background: #fff0f0;
+}
+
+body[data-page] header #header-pop button:focus-visible {
+  outline: 2px solid #326b9e;
+  outline-offset: -2px;
+}
+
+@media(max-width:650px) {
+  body[data-page] header {
+    height: 65px;
+    gap: 14px;
+  }
+  body[data-page] header .brand img {
+    width: 38px;
+    height: 38px;
+  }
+  body[data-page] header .primary-navigation {
+    gap: var(--space-3);
+  }
+  body[data-page] header .primary-navigation a {
+    font-size: var(--font-size-2xs);
+  }
+  body[data-page] header .header-user-name {
+    display: none;
+  }
+  body[data-page] header .user>.ui-icon {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+  }
+  body[data-page] header .user i {
+    left: 23px;
+    bottom: 7px;
+  }
+  body[data-page] header .user .dropdown-caret {
+    display: none;
+  }
+  body[data-page] header .primary-navigation a::after {
+    bottom: 10px;
+  }
+}
+
+/* Leave space for the sticky header when jumping to the module catalog. */
+body[data-page=dashboard] #available-heading {
+  scroll-margin-top: 100px;
+}
+
+@media(max-width:550px) {
+  body[data-page] header {
+    gap: var(--space-2);
+    padding-inline: 10px;
+  }
+  body[data-page] header .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  body[data-page] header .primary-navigation {
+    gap: 10px;
+  }
+  body[data-page] header .primary-navigation a {
+    font-size: 10px;
+  }
+  body[data-page] header .header-right {
+    gap: 5px;
+  }
+}
+
+/* Academy heading proportional to the surrounding Dashboard sections. */
+body[data-page=dashboard] .academy-title {
+  align-items: flex-start;
+  gap: var(--space-5);
+  margin-bottom: 22px;
+}
+
+body[data-page=dashboard] .academy h2 {
+  font-size: var(--font-size-5xl);
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+body[data-page=dashboard] .academy h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+body[data-page=dashboard] .academy-title>a {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+
+@media(max-width:650px) {
+  body[data-page=dashboard] .academy-title {
+    gap: var(--space-3);
+    margin-bottom: 18px;
+  }
+  body[data-page=dashboard] .academy h3 {
+    font-size: var(--font-size-sm);
+  }
+  body[data-page=dashboard] .academy-title>a {
+    font-size: 10px;
+  }
+}
+
+/* Gentle header interaction feedback. */
+body[data-page] header .primary-navigation a {
+  transition: color .18s ease;
+}
+
+body[data-page] header .primary-navigation a::after {
+  background: var(--color-surface);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .2s ease;
+}
+
+body[data-page] header .primary-navigation a[aria-current=page]::after {
+  transform: scaleX(1);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  body[data-page] header .primary-navigation a,body[data-page] header .primary-navigation a::after {
+    transition: none;
+  }
+}
+
+/* Header navigation replaces the former left rail on every page. */
+body[data-page] main {
+  margin-left: 0;
+}
+
+/* Consistent horizontal spacing for page and section containers. */
+body[data-page] header,
+body[data-page] main#app,
+body[data-page=dashboard] .dashboard-wrap,
+body[data-page=dashboard] .greeting,
+body[data-page=dashboard] .metrics,
+body[data-page=dashboard] .academy {
+  padding-inline: var(--space-8);
+}
+
+/* One chevron style for every module action. */
+body[data-page=dashboard] .module-action .module-chevron {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .16s ease;
+}
+
+body[data-page=dashboard] .module-action:hover .module-chevron {
+  transform: translateX(2px);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  body[data-page=dashboard] .module-action .module-chevron {
+    transition: none;
+  }
+}

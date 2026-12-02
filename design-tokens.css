@@ -1,0 +1,124 @@
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(assets/poppins-300.ttf);
+}
+
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/poppins-400.ttf);
+}
+
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/poppins-500.ttf);
+}
+
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/poppins-600.ttf);
+}
+
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/poppins-700.ttf);
+}
+
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(assets/poppins-900.ttf);
+}
+
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(assets/montserrat-800.ttf);
+}
+
+/* Design tokens: edit shared visual values here. */
+:root {
+  --font-body: Poppins, Arial, sans-serif;
+  --font-display: Montserrat, Poppins, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --color-primary: #054f98;
+  --color-primary-hover: #073d72;
+  --color-primary-soft: #edf5fc;
+  --color-focus: #287ac1;
+  --color-danger: #c52a29;
+  --color-danger-hover: #a92120;
+  --color-text: #263b4e;
+  --color-text-secondary: #65778a;
+  --color-page: #f6f8fb;
+  --color-surface: #fff;
+  --color-surface-subtle: #fafafa;
+  --color-border: #c5d0dc;
+  --color-divider: #e0e7ee;
+  --color-welcome: #fff5f2;
+  --color-summary: #ffebe2;
+  --color-success-soft: #edf7f0;
+  --color-avatar-background: #ffd5c7;
+  --color-avatar-foreground: #bf282b;
+  --shadow-card: 0 2px 7px rgba(30, 55, 80, .08);
+  --shadow-card-hover: 0 4px 12px rgba(30, 55, 80, .12);
+  --radius-pill: 999px;
+  --control-height: 44px;
+  --control-radius: var(--radius-md);
+  --control-font-size: var(--font-size-md);
+  --content-width: 1280px;
+  --blue: var(--color-primary);
+  --red: var(--color-danger);
+  --card-border: var(--color-border);
+  --card-shadow: var(--shadow-card);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-body: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 22px;
+  --font-size-4xl: 24px;
+  --font-size-5xl: 26px;
+  --font-size-6xl: 28px;
+}

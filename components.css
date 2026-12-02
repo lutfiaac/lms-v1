@@ -1,0 +1,130 @@
+/* Shared components. Load after page styles so variants stay consistent. */
+body[data-page] {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-page);
+}
+
+/* Text buttons share sizing; icon buttons and carousel controls stay separate. */
+body[data-page] main :is(
+  .history-card .module-action,
+  .module-action,
+  .stage-action,
+  .certificate-download,
+  .pretest-start,
+  .red,
+  .profile .outline,
+  .learning-stages .activity-toggle
+) {
+  min-height: var(--control-height);
+  padding: 10px var(--space-4);
+  gap: var(--space-2);
+  border-radius: var(--control-radius);
+  font-family: var(--font-body);
+  font-size: var(--control-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+/* Primary actions: open modules, continue learning, submit quizzes, download. */
+body[data-page] main :is(
+  .history-card .module-action,
+  .module-action,
+  .stage-action,
+  .certificate-download,
+  .pretest-start
+):not(:disabled):not([aria-disabled=true]) {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+body[data-page] main :is(
+  .history-card .module-action,
+  .module-action,
+  .stage-action,
+  .certificate-download,
+  .pretest-start
+):hover:not(:disabled):not([aria-disabled=true]) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* Secondary actions keep an outlined surface. */
+body[data-page] main :is(.profile .outline, .learning-stages .activity-toggle) {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+body[data-page] main :is(.profile .outline, .learning-stages .activity-toggle):hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-hover);
+}
+
+body[data-page] main .red {
+  background: var(--color-danger);
+  color: var(--color-surface);
+}
+
+body[data-page] main .red:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
+body[data-page] main :is(.stage-action, .module-action, .certificate-download, .pretest-start, .red):disabled,
+body[data-page] main :is(.stage-action, .module-action, .certificate-download, .pretest-start, .red)[aria-disabled=true] {
+  background: var(--color-divider);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Main surfaces share corners, borders and elevation, with existing layouts. */
+body[data-page] main :is(
+  .category-card,
+  .module-card,
+  .history-card,
+  .academy-card,
+  .certificate-card,
+  .stage-card,
+  .stage-content
+) {
+  border-color: var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+body[data-page] main :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Dashboard history and catalog actions share sizing and typography. */
+body[data-page=dashboard] #available .catalog-action,
+body[data-page=dashboard] main .history-card .module-action {
+  min-height: 40px;
+  justify-content: space-between;
+  font-size: var(--control-font-size);
+}
+
+body[data-page=dashboard] main .history-card .module-action {
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 650px) {
+  body[data-page=dashboard] #available .catalog-action,
+  body[data-page=dashboard] main .history-card .module-action {
+    min-height: var(--control-height);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page] main :is(.module-action, .stage-action, .certificate-download, .pretest-start, .red, .outline, .activity-toggle) {
+    transition: none;
+  }
+}
