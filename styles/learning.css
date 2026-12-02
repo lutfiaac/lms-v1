@@ -1562,6 +1562,11 @@ body.activity-drawer-open .forum {
 }
 
 /* Reading lessons: natural content height, compact status and contextual navigation. */
+.lesson-page:has(.lesson-reading) {
+  min-height: calc(100dvh + var(--space-16));
+  padding-bottom: var(--space-16);
+}
+
 .lesson-page .lesson-detail {
   height: auto;
   min-height: 0;
