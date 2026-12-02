@@ -72,7 +72,7 @@ Frontend tidak dapat mengenali pergantian peserta dari parameter `task` saja.
 
 Setiap level memiliki video, Pre Test, sembilan materi, dan Post Test. Tes berisi
 empat soal dan dapat diulang. Materi selesai melalui scroll manual 30 piksel
-atau membuka halaman selama 3 detik. File ekspor
+atau membuka halaman selama 6 detik. File ekspor
 pembelajaran, screenshot, serta skrip pembuat aset tidak diperlukan untuk menjalankan
 aplikasi dan tidak disertakan.
 

@@ -69,7 +69,7 @@ function setupLocalVideoSubtitles(video,captions){
 function observeManualReadingScroll(reading,id,progress=learning){
  const page=document.querySelector('.detail'),root=document.scrollingElement;
  let gesture=null,distance=0,disposed=false;
- const timer=setTimeout(()=>finish(),3000);
+ const timer=setTimeout(()=>finish(),6000);
  const sources=[];
  for(let element=reading;element;element=element.parentElement){
   if(element===root||(/auto|scroll/.test(getComputedStyle(element).overflowY)&&element.scrollHeight>element.clientHeight))sources.push(element);
