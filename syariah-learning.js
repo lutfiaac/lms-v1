@@ -1,7 +1,7 @@
 /* Additional courses use isolated storage; the Pasar Modal task fixtures remain intact. */
 window.SyariahLearning=(()=>{
  const ids=['video','pretest',...Array.from({length:9},(_,i)=>'materi-'+i),'posttest'];
- const key=level=>`lmsku:syariah:${encodeURIComponent(LMSLearning.session)}:${LMSLearning.task}:${level}:v1`;
+ const key=level=>LMSLearning.storageKey('syariah',level);
  const fresh=level=>({schema:1,moduleId:'keuangan-syariah-'+level,completed:level==='basic'?[...ids]:[],started:[],results:{},lastActivity:null});
  function get(level){
   let state;try{state=JSON.parse(localStorage.getItem(key(level)));}catch{}

@@ -381,12 +381,12 @@ window.addEventListener('hashchange',()=>{
  const from=lastRenderedHash,to=location.hash||routes.dashboard;
  const isActivityList=hash=>hash.startsWith(routes.module);
  const isActivityDetail=hash=>hash.startsWith(routes.detail);
- if(isActivityList(from)&&isActivityDetail(to))sessionStorage.setItem(`lmsku:activity-list-scroll:${from}`,String(window.scrollY));
+ if(isActivityList(from)&&isActivityDetail(to))sessionStorage.setItem(`lmsku:activity-list-scroll:${LMSLearning.key}:${from}`,String(window.scrollY));
  headerNavigationAnimation?.cancel();
  render();
  lastRenderedHash=to;
  if(isActivityList(to)&&isActivityDetail(from)){
-  const saved=sessionStorage.getItem(`lmsku:activity-list-scroll:${to}`);
+  const saved=sessionStorage.getItem(`lmsku:activity-list-scroll:${LMSLearning.key}:${to}`);
   if(saved!==null)requestAnimationFrame(()=>{if(location.hash===to)window.scrollTo(0,Number(saved)||0);});
  }
  if(headerNavigationPending&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&app.animate){

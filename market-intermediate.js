@@ -34,7 +34,7 @@ window.MarketIntermediateContent={
 
 window.MarketIntermediateLearning=(()=>{
  const ids=['video','pretest',...Array.from({length:9},(_,i)=>'materi-'+i),'posttest'];
- const key=`lmsku:pasar-modal-intermediate:${encodeURIComponent(LMSLearning.session)}:${LMSLearning.task}:v1`;
+ const key=LMSLearning.storageKey('pasar-modal-intermediate');
  function get(level='intermediate'){
   if(level==='basic')return LMSLearning.getState();
   let state;try{state=JSON.parse(localStorage.getItem(key));}catch{}

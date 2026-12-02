@@ -1,9 +1,24 @@
-/* Shared simulation rules. UI version and task session only affect storage. */
+/* Select the progress source before any view reads learning state. */
 window.LMSLearning = (() => {
  const params = new URLSearchParams(location.search);
- const task = ['T1','T2','T3'].includes(params.get('task')) ? params.get('task') : 'practice';
+ const taskNumber=({'1':1,'2':2,'3':3,T1:1,T2:2,T3:3})[params.get('task')];
+ const testing=Number.isInteger(taskNumber);
+ const task=testing?`T${taskNumber}`:'practice';
  const session = params.get('session') || 'default';
- const key = `lmsku:existing:${encodeURIComponent(session)}:${task}:v1`;
+ const reset=params.get('reset')==='1';
+ // A task-only URL resumes this tab's attempt. Use a unique run for each Maze attempt.
+ const attemptKey=`lmsku:redesign:attempt:${encodeURIComponent(session)}:${task}`;
+ let run=testing?(params.get('run')||sessionStorage.getItem(attemptKey)):null;
+ if(testing&&(!run||(reset&&!params.get('run'))))run=crypto.randomUUID();
+ if(testing)sessionStorage.setItem(attemptKey,run);
+ const prefix=testing?`lmsku:redesign:test:${encodeURIComponent(session)}:${task}:${encodeURIComponent(run)}:`:null;
+ function storageKey(course,level){
+  if(testing)return `${prefix}${course}${level?':'+level:''}:v1`;
+  if(course==='existing')return `lmsku:existing:${encodeURIComponent(session)}:practice:v1`;
+  if(course==='syariah')return `lmsku:syariah:${encodeURIComponent(session)}:practice:${level}:v1`;
+  return `lmsku:${course}:${encodeURIComponent(session)}:practice:v1`;
+ }
+ const key=storageKey('existing');
  const lessonCount=9;
  const ids = ['video','pretest',...Array.from({length:lessonCount},(_,i)=>`materi-${i}`),'posttest'];
  let state;
@@ -12,11 +27,16 @@ window.LMSLearning = (() => {
   const count=task==='T2'?5:task==='T3'?ids.length:0;
   return {schema:1,moduleId:'pasar-modal-basic',completed:ids.slice(0,count),lastActivity:null,started:[],results:{},moduleCompleted:count===ids.length,certificateAvailable:count===ids.length};
  }
- if(params.get('reset')==='1'){
-  localStorage.removeItem(key);params.delete('reset');
-  history.replaceState(null,'',`${location.pathname}?${params}${location.hash}`);
+ if(reset&&testing){
+  for(const storedKey of Object.keys(localStorage))if(storedKey.startsWith(prefix))localStorage.removeItem(storedKey);
  }
  try{state=JSON.parse(localStorage.getItem(key));}catch{state=null;}
+ const newAttempt=testing&&(!state||state.schema!==1||!Array.isArray(state.completed));
+ if(newAttempt||reset){
+  params.delete('reset');
+  const search=params.toString();
+  history.replaceState(null,'',`${location.pathname}${search?'?'+search:''}${newAttempt?'#/Dashboard':location.hash}`);
+ }
  if(!state || state.schema!==1 || !Array.isArray(state.completed))state=fresh();
  // Keep completion a unique, contiguous prefix so prerequisites cannot drift.
  state.completed=ids.slice(0,ids.findIndex(id=>!state.completed.includes(id))===-1?ids.length:ids.findIndex(id=>!state.completed.includes(id)));
@@ -71,5 +91,5 @@ window.LMSLearning = (() => {
   ['Reksadana merupakan wadah penghimpunan dana pemodal untuk diinvestasikan dalam portofolio efek oleh manajer investasi. Investor memiliki unit penyertaan yang nilainya mengikuti perkembangan portofolio. Investor tidak memilih sendiri setiap efek yang dibeli oleh pengelola.', 'Sebelum membeli, baca prospektus dan ringkasan informasi produk untuk memahami kebijakan investasi, biaya, serta risiko. Contohnya, reksadana dengan portofolio saham akan terpengaruh pergerakan harga saham di dalamnya. Pengelolaan oleh profesional tidak menjamin nilai investasi selalu naik atau hasilnya pasti.'],
   ['Reksadana pasar uang, pendapatan tetap, saham, dan campuran dibedakan terutama oleh jenis aset dalam portofolionya. Reksadana pasar uang berfokus pada instrumen pasar uang, pendapatan tetap pada efek utang, dan saham pada efek saham. Reksadana campuran menggabungkan beberapa kelompok aset.', 'Nama produk saja belum cukup untuk memahami risikonya. Periksa kebijakan dan isi portofolio dalam dokumen produk. Sebagai contoh, kebutuhan dana yang dekat memerlukan perhatian khusus pada fluktuasi dan proses pencairan, sedangkan tujuan jangka panjang tetap membutuhkan evaluasi risiko meskipun waktu investasinya lebih lama.']
  ];
- return {ids,lessonCount,questions,content,status,start,complete,sync,getState:()=>structuredClone(state),key,task,session};
+ return {ids,lessonCount,questions,content,status,start,complete,sync,getState:()=>structuredClone(state),key,task,session,testing,run,storageKey};
 })();
