@@ -87,3 +87,31 @@ browser peserta. PDF hasil unduhan juga disimpan di direktori tersebut.
 Pemeriksaan mencakup kondisi awal ketiga tugas, tujuan Lanjutkan Belajar ke
 Materi 4, penyelesaian T1 sampai Materi 3 dan T2 sampai Post Test melalui UI,
 reload, percobaan baru, reset, pemisahan progres normal, serta unduhan PDF T3.
+
+## Usability testing otomatis
+
+Mode `/?study=1` menjalankan T1, T2, dan T3 berurutan. Peneliti menerbitkan token
+undangan dengan skrip `invite` di repository backend untuk kode peserta, varian
+`redesign`, dan cohort yang sesuai. Bagikan undangan secara privat dengan format
+berikut. Contoh ini menggunakan peserta simulasi pada cohort `internal`.
+
+```text
+https://lmsku-v1.vercel.app/?study=1#invite=<token>&participantCode=TEST01&cohort=internal
+```
+
+Fragmen dihapus setelah dibaca. Jika tautan hanya berisi token, peserta perlu
+mengisi kode dan cohort saat pertama masuk. Sesi dipulihkan saat tab dimuat
+ulang. Peserta membuka kembali tautan undangan untuk memulihkan sesi dari tab
+baru. Progres aplikasi dan bukti yang menunggu pengiriman disimpan untuk setiap
+attempt di browser.
+
+Setiap tugas dimulai di Dasbor dengan progres 0/12, 5/12, atau 12/12. Backend
+mulai mengukur waktu saat peserta menekan **Mulai Tugas**. Status akhir menjadi
+dasar TSR, sedangkan `durationMs` dari backend menjadi dasar ToT.
+
+API produksi menerima origin redesign yang terdaftar. Untuk menguji alur dari
+localhost, jalankan `node tools/check-study.cjs` dengan Node 24 dan Chrome. Tes
+memakai handler dan migration dari checkout backend serta PGlite dalam memori.
+Dependensi backend harus sudah tersedia. Tentukan `STUDY_BACKEND_DIR` jika
+checkout backend berada di lokasi lain. Tes hanya menggunakan peserta simulasi
+cohort `internal`, dengan undangan yang diterbitkan khusus untuk database tes.

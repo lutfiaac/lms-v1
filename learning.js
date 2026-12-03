@@ -1,17 +1,23 @@
 /* Select the progress source before any view reads learning state. */
 window.LMSLearning = (() => {
  const params = new URLSearchParams(location.search);
- const taskNumber=({'1':1,'2':2,'3':3,T1:1,T2:2,T3:3})[params.get('task')];
- const testing=Number.isInteger(taskNumber);
- const task=testing?`T${taskNumber}`:'practice';
+ const study = window.LMSStudy;
+ const taskNumber=study
+  ? study.scope?.task
+  : ({'1':1,'2':2,'3':3,T1:1,T2:2,T3:3})[params.get('task')];
+ const taskPreview=!study&&Number.isInteger(taskNumber);
+ const testing=Boolean(study)||taskPreview;
+ const task=Number.isInteger(taskNumber)?`T${taskNumber}`:'practice';
  const session = params.get('session') || 'default';
- const reset=params.get('reset')==='1';
+ const reset=!study&&params.get('reset')==='1';
  // A task-only URL resumes this tab's attempt. Use a unique run for each Maze attempt.
  const attemptKey=`lmsku:redesign:attempt:${encodeURIComponent(session)}:${task}`;
- let run=testing?(params.get('run')||sessionStorage.getItem(attemptKey)):null;
- if(testing&&(!run||(reset&&!params.get('run'))))run=crypto.randomUUID();
- if(testing)sessionStorage.setItem(attemptKey,run);
- const prefix=testing?`lmsku:redesign:test:${encodeURIComponent(session)}:${task}:${encodeURIComponent(run)}:`:null;
+ let run=taskPreview?(params.get('run')||sessionStorage.getItem(attemptKey)):null;
+ if(taskPreview&&(!run||(reset&&!params.get('run'))))run=crypto.randomUUID();
+ if(taskPreview)sessionStorage.setItem(attemptKey,run);
+ const prefix=study
+  ? `lmsku:redesign:study:${study.scope?.id ?? 'pending'}:`
+  : taskPreview ? `lmsku:redesign:test:${encodeURIComponent(session)}:${task}:${encodeURIComponent(run)}:` : null;
  function storageKey(course,level){
   if(testing)return `${prefix}${course}${level?':'+level:''}:v1`;
   if(course==='existing')return `lmsku:existing:${encodeURIComponent(session)}:practice:v1`;
@@ -31,20 +37,21 @@ window.LMSLearning = (() => {
   for(const storedKey of Object.keys(localStorage))if(storedKey.startsWith(prefix))localStorage.removeItem(storedKey);
  }
  try{state=JSON.parse(localStorage.getItem(key));}catch{state=null;}
- const newAttempt=testing&&(!state||state.schema!==1||!Array.isArray(state.completed));
+ const storedProgress=state?.schema===1&&Array.isArray(state.completed);
+ const newAttempt=taskPreview&&!storedProgress;
  if(newAttempt||reset){
   params.delete('reset');
   const search=params.toString();
   history.replaceState(null,'',`${location.pathname}${search?'?'+search:''}${newAttempt?'#/Dashboard':location.hash}`);
  }
- if(!state || state.schema!==1 || !Array.isArray(state.completed))state=fresh();
+ if(!storedProgress)state=fresh();
  // Keep completion a unique, contiguous prefix so prerequisites cannot drift.
  state.completed=ids.slice(0,ids.findIndex(id=>!state.completed.includes(id))===-1?ids.length:ids.findIndex(id=>!state.completed.includes(id)));
  state.started=Array.isArray(state.started)?state.started.filter(id=>ids.includes(id)):[];
  state.results=state.results||{};
  if(!ids.includes(state.lastActivity))state.lastActivity=null;
  state.moduleCompleted=state.certificateAvailable=state.completed.length===ids.length;
- save();
+ if(!study||(study.scope&&!storedProgress))save();
  function status(id){const i=ids.indexOf(id);return i<0?'Locked':state.completed.includes(id)?'Completed':i>0&&!state.completed.includes(ids[i-1])?'Locked':state.started.includes(id)?'In Progress':'Available';}
  // Receiving another tab's progress must never write it back or restart a visit.
  function sync(serialized){
@@ -59,9 +66,18 @@ window.LMSLearning = (() => {
   next.moduleCompleted=next.certificateAvailable=next.completed.length===ids.length;
   state=next;return true;
  }
- function start(id){if(status(id)==='Locked')return false;if(state.lastActivity===id&&state.started.includes(id))return true;const next=structuredClone(state);next.lastActivity=id;if(!next.started.includes(id))next.started.push(id);commit(next);return true;}
+ function start(id){
+  if((study&&!study.tracking)||status(id)==='Locked')return false;
+  if(state.lastActivity===id&&state.started.includes(id))return true;
+  const next=structuredClone(state);
+  next.lastActivity=id;
+  if(!next.started.includes(id))next.started.push(id);
+  commit(next);
+  return true;
+ }
  function commit(next){localStorage.setItem(key,JSON.stringify(next));state=next;}
  function complete(id,answers){
+  if(study&&!study.tracking)return;
   if(status(id)==='Locked')throw new Error('Prasyarat aktivitas belum selesai.');
   const quiz=id==='pretest'||id==='posttest';
   if(state.completed.includes(id)&&!quiz)return;
@@ -73,6 +89,7 @@ window.LMSLearning = (() => {
   if(!next.completed.includes(id))next.completed.push(id);next.lastActivity=id;
   next.moduleCompleted=next.certificateAvailable=next.completed.length===ids.length;
   commit(next);
+  study?.onProgress?.();
  }
  const questions=[
   {text:'Apa tujuan berinvestasi?',options:['Mencapai tujuan keuangan di masa depan','Mendapat keuntungan pasti setiap hari','Menghilangkan seluruh risiko'],answer:0},
