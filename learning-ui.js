@@ -67,6 +67,7 @@ function setupLocalVideoSubtitles(video,captions){
  return ()=>URL.revokeObjectURL(url);
 }
 function observeManualReadingScroll(reading,id,progress=learning){
+ if(window.LMSStudy&&!window.LMSStudy.tracking)return ()=>{};
  const page=document.querySelector('.detail'),root=document.scrollingElement;
  let gesture=null,distance=0,disposed=false;
  const timer=setTimeout(()=>finish(),6000);
