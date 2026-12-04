@@ -15,6 +15,7 @@ function button(label, action) {
 }
 
 export function createStudyView(dialog, surrender, retrySync) {
+  const loadingHeading = dialog.querySelector('#study-title');
   const controls = element('div', '', 'study-controls');
   controls.hidden = true;
   const message = element('span', '', 'study-sync-message');
@@ -52,9 +53,10 @@ export function createStudyView(dialog, surrender, retrySync) {
   }
 
   return {
-    loading(title = 'Menyiapkan pengujian') {
+    loading() {
       controls.hidden = true;
-      show(title);
+      if (dialog.firstElementChild !== loadingHeading) dialog.replaceChildren(loadingHeading);
+      if (!dialog.open) dialog.showModal();
     },
     message(title, text, onRetry) {
       show(title, details(text), onRetry && button('Coba lagi', onRetry));
@@ -114,7 +116,11 @@ export function createStudyView(dialog, surrender, retrySync) {
     },
     taskCompleted(task, continueStudy) {
       controls.hidden = true;
-      const next = button('Lanjutkan', continueStudy);
+      const next = button('Lanjutkan', () => {
+        next.disabled = true;
+        next.textContent = 'Menyiapkan…';
+        continueStudy();
+      });
       next.classList.add('study-primary');
       show(`Tugas ${task} selesai`, details('Hasil tugas sudah tersimpan.'), next);
     },

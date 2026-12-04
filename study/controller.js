@@ -205,14 +205,9 @@ class StudyController {
 
     this.view.taskCompleted(attempt.task, () => this.run(async () => {
       localStorage.removeItem(key);
-      await this.advanceAfter(attempt.task);
+      await this.advance(attempt.task + 1);
     }, error => this.setupError(error)));
     return true;
-  }
-
-  async advanceAfter(task) {
-    if (task < 3) this.view.loading('Menyiapkan tahap berikutnya');
-    await this.advance(task + 1);
   }
 
   async updateAttempt(attempt) {
@@ -227,7 +222,10 @@ class StudyController {
     this.view.syncError();
     this.attempt = null;
     try {
-      if (!this.handleTerminal(attempt)) await this.advanceAfter(attempt.task);
+      if (!this.handleTerminal(attempt)) {
+        if (attempt.task < 3) this.view.loading();
+        await this.advance(attempt.task + 1);
+      }
     } catch (error) {
       this.setupError(error);
     }
@@ -287,7 +285,7 @@ class StudyController {
     this.study.tracking = false;
     this.terminalAction = action;
     this.finalizationFailed = false;
-    this.view.loading('Mengonfirmasi hasil tugas');
+    this.view.loading();
     this.drain();
   }
 
