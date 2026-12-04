@@ -48,7 +48,7 @@
   dialog.className = 'study-dialog';
   dialog.setAttribute('aria-labelledby', 'study-title');
   dialog.setAttribute('closedby', 'none');
-  dialog.innerHTML = '<h2 id="study-title" tabindex="-1">Menyiapkan pengujian</h2>';
+  dialog.innerHTML = '<h2 id="study-title">Menyiapkan pengujian</h2>';
   dialog.addEventListener('cancel', event => event.preventDefault());
   document.body.append(dialog);
   dialog.showModal();

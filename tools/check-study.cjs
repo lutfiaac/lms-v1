@@ -24,6 +24,7 @@ const port = Number(process.env.TEST_PORT || 8128);
 const origin = `http://localhost:${port}`;
 const artifacts = path.join(root, 'tmp', 'study-' + Date.now());
 let dropResponseFor;
+let nextPreparationGate;
 let shortenDeadlineOnStart = false;
 
 async function initializeDatabase() {
@@ -50,6 +51,11 @@ async function serveApi(request) {
   const body = request.postData;
   const options = { method: request.method, headers, body };
   if (request.method !== 'OPTIONS') requests.push({ route, body });
+  if (route === 'attempts' && request.method === 'POST' && nextPreparationGate) {
+    const gate = nextPreparationGate;
+    nextPreparationGate = undefined;
+    await gate;
+  }
   let response = await handleStudyRequest(new Request(request.url, options), segments, rpc);
   if (shortenDeadlineOnStart && request.method === 'POST' && segments.at(-1) === 'start' && response.ok) {
     shortenDeadlineOnStart = false;
@@ -336,7 +342,13 @@ async function run() {
     const acknowledgedLater = await taskCompleted(1, 'TEST01');
     await reload();
     assert.deepEqual(await taskCompleted(1, 'TEST01'), acknowledgedLater);
+    const preparation = Promise.withResolvers();
+    nextPreparationGate = preparation.promise;
     await click('.study-primary');
+    await until('document.querySelector(".study-dialog button")?.disabled');
+    assert.equal(await evaluate('document.querySelector("#study-title").textContent'), 'Tugas 1 selesai');
+    assert.equal(await evaluate('document.querySelector(".study-dialog button").textContent'), 'Menyiapkan…');
+    preparation.resolve();
     await task(2, 5);
     console.log('PASS T1 actual UI, prepared/running reload, idempotent replay, and success notice before T2');
 
