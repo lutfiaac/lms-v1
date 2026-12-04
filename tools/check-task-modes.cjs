@@ -42,6 +42,7 @@ async function submitQuiz(){await evaluate(`document.querySelectorAll('#learning
   });
   await check('T3 certificate view and real PDF download',async()=>{
    await route('#/Dashboard/sertifikat');
+   assert.equal(await evaluate(`document.querySelector('#certificate-results .certificate-card').dataset.certificate`),'pasar-modal-basic');
    const view=await evaluate(`document.querySelector('[data-certificate="pasar-modal-basic"] .certificate-view').getAttribute('href')`);
    assert.match(view,/sertifikat-pasar-modal-basic\.pdf/);
    await evaluate(`document.querySelector('[data-certificate="pasar-modal-basic"] .certificate-download').click()`);
@@ -65,6 +66,8 @@ async function submitQuiz(){await evaluate(`document.querySelectorAll('#learning
    await open('/?task=2&run=browser-2');assert.equal((await state()).completed.length,5);
    for(let i=3;i<9;i++){await route('#/Activity/detail?materi='+i);await until(`LMSLearning.status('materi-${i}')==='Completed'`);}
    await route('#/Activity/detail?type=posttest');await submitQuiz();assert.equal((await state()).completed.length,12);assert.equal((await state()).certificateAvailable,true);
+   await route('#/Dashboard/sertifikat');
+   assert.equal(await evaluate(`document.querySelector('#certificate-results .certificate-card').dataset.certificate`),'keuangan-syariah-basic');
   });
   await check('new run and explicit reset restore initial state for all courses',async()=>{
    await open('/?task=2&run=new-attempt');assert.equal((await state()).completed.length,5);

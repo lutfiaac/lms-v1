@@ -374,6 +374,8 @@ async function run() {
     await startTask();
     await click('[data-nav="certificates"]');
     await until('!!document.querySelector("#open-certificate")');
+    assert.equal(await evaluate('document.querySelector("#certificate-results .certificate-card").dataset.certificate'),
+      'pasar-modal-basic');
     assert.equal((await storedAttempts('TEST01'))[2].event_count, 0);
     await click('[data-certificate="pasar-modal-basic"] .certificate-download');
     await taskCompleted(3, 'TEST01');

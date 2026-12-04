@@ -199,6 +199,10 @@ function certificateIcon(type){
 }
 function certificateEntries(){
  const entries=availableCertificates();
+ if(window.LMSLearning.task==='T3'){
+  const index=entries.findIndex(item=>item.id==='pasar-modal-basic');
+  if(index>0)entries.unshift(...entries.splice(index,1));
+ }
  if(!entries.some(item=>item.id==='keuangan-syariah-intermediate'))entries.push({id:'keuangan-syariah-intermediate',module:'Keuangan Syariah',level:'Intermediate',unavailable:true});
  return entries;
 }
